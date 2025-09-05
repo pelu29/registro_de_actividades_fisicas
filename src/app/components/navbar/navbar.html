@@ -1,0 +1,57 @@
+<nav class="bg-white border-b border-blue-100 px-8 py-8 flex items-center justify-between">
+  <!-- Logo y nombre -->
+  <div (click)="navegar('home')" class="flex items-center space-x-2 hover:cursor-pointer">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="Logo" class="h-8 w-8" />
+    <div>
+      <span class="text-xs font-bold text-blue-700 leading-none">For students</span><br>
+      <span class="text-2xl font-extrabold text-gray-800 leading-none">My Fitness App</span>
+    </div>
+  </div>
+  <!-- Menú principal -->
+  <div *ngIf="!usuario; else menuUsuario" class="flex-1 flex items-center justify-center space-x-6">
+    <div class="flex items-center space-x-2 group cursor-pointer">
+      <span class="text-gray-700 font-medium text-base">Características</span>
+      <svg class="w-4 h-4 text-gray-500 group-hover:text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+    <div class="flex items-center space-x-2 group cursor-pointer">
+      <span class="text-gray-700 font-medium text-base">Soluciones</span>
+      <svg class="w-4 h-4 text-gray-500 group-hover:text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+    <div class="flex items-center space-x-2 group cursor-pointer">
+      <span class="text-gray-700 font-medium text-base">Planes</span>
+      <svg class="w-4 h-4 text-gray-500 group-hover:text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+    <span class="text-gray-700 font-medium text-base cursor-pointer">Precios</span>
+    <div class="flex items-center space-x-2 group cursor-pointer">
+      <span class="text-gray-700 font-medium text-base">Recursos</span>
+      <svg class="w-4 h-4 text-gray-500 group-hover:text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </div>
+  <!-- Menú para usuario logueado -->
+  <ng-template #menuUsuario>
+    <div class="flex-1 flex items-center justify-center space-x-6">
+      <a (click)="navegar('home')" class="text-gray-700 font-medium text-base cursor-pointer hover:underline">Inicio</a>
+      <a (click)="navegar('registrar-actividades')" class="text-gray-700 font-medium text-base cursor-pointer hover:underline">Registrar actividades</a>
+      <a (click)="navegar('actividades')" class="text-gray-700 font-medium text-base cursor-pointer hover:underline">Ver actividades</a>
+      <a (click)="navegar('calorias-semanales')" class="text-gray-700 font-medium text-base cursor-pointer hover:underline">Calorías semanales</a>
+    </div>
+  </ng-template>
+  <!-- Acciones -->
+  <div *ngIf="!usuario; else cerrarSesionBtn" class="flex items-center space-x-4">
+    <a (click)="navegar('login')" class="text-gray-700 font-medium hover:underline cursor-pointer">Inicie sesión</a>
+    <a (click)="navegar('registro')" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2 rounded transition cursor-pointer">Consigue MiApp gratis</a>
+  </div>
+  <ng-template #cerrarSesionBtn>
+    <button (click)="cerrarSesion()" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-5 py-2 rounded transition">
+      Cerrar sesión
+    </button>
+  </ng-template>
+</nav>
